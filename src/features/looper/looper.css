@@ -96,9 +96,26 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* Record turns to a tick while recording (Done); Play turns to Stop while playing. */
+/* Record is the one filled button: the main action, the rest stay quiet text beside it.
+   It turns to a tick while recording (Done); Play turns to Stop while playing. */
 .looper [data-loop="record"] {
-  color: var(--fg);
+  margin-right: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  transition: opacity 120ms;
+}
+
+.looper [data-loop="record"] circle {
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .looper [data-loop="record"]:hover {
+    color: var(--bg);
+    opacity: 0.85;
+  }
 }
 
 [data-loop="record"] .done,
