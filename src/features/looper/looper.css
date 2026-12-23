@@ -45,8 +45,9 @@
   text-underline-offset: 3px;
 }
 
+/* Record (filled, below) has its own hover. */
 @media (hover: hover) {
-  .looper button:hover:not(:disabled) {
+  .looper button:not([data-loop="record"]):hover:not(:disabled) {
     color: var(--fg);
   }
 }
@@ -100,8 +101,6 @@
    It turns to a tick while recording (Done); Play turns to Stop while playing. */
 .looper [data-loop="record"] {
   margin-right: 6px;
-  padding: 5px 14px;
-  border-radius: 999px;
   background: var(--fg);
   color: var(--bg);
   transition: opacity 120ms;
@@ -113,7 +112,6 @@
 
 @media (hover: hover) {
   .looper [data-loop="record"]:hover {
-    color: var(--bg);
     opacity: 0.85;
   }
 }
